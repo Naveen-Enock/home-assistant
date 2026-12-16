@@ -1,0 +1,20 @@
+# Ignore everything, then allow only files known to be safe.
+# Never allow: .env, config/secrets.yaml, config/.storage, config/*.db*,
+# config/ip_bans.yaml, caddy-data, google_service_account.json
+/*
+!/.gitignore
+!/.env.example
+!/compose.yaml
+!/Caddyfile
+!/config/
+
+/config/*
+!/config/configuration.yaml
+!/config/automations.yaml
+!/config/scripts.yaml
+!/config/scenes.yaml
+!/config/blueprints/
+!/config/packages/
+
+/config/packages/*
+!/config/packages/*.yaml

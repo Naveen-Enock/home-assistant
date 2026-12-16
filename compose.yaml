@@ -1,0 +1,36 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    environment:
+      TZ: ${TZ}
+    network_mode: host   # needed to discover devices on the LAN
+    privileged: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+  duckdns:
+    container_name: duckdns
+    image: lscr.io/linuxserver/duckdns:latest
+    environment:
+      TZ: ${TZ}
+      SUBDOMAINS: ${DUCKDNS_SUBDOMAIN}
+      TOKEN: ${DUCKDNS_TOKEN}
+      UPDATE_IP: ipv4
+    restart: unless-stopped
+
+  caddy:
+    container_name: caddy
+    image: caddy:2
+    network_mode: host   # reaches Home Assistant on 127.0.0.1
+    environment:
+      HA_DOMAIN: ${DUCKDNS_SUBDOMAIN}.duckdns.org
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data      # certificates; keep this
+      - ./caddy-config:/config
+    restart: unless-stopped
