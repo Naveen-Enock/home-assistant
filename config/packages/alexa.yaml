@@ -1,0 +1,14 @@
+alexa:
+  smart_home:
+    locale: en-US
+    # Sends state changes to Alexa right away, so the app shows the right status.
+    endpoint: https://api.amazonalexa.com/v3/events
+    client_id: !secret alexa_client_id
+    client_secret: !secret alexa_client_secret
+    filter:
+      include_entities:
+        - switch.rec_switch
+    entity_config:
+      switch.rec_switch:
+        name: "Rec switch"
+        display_categories: SWITCH

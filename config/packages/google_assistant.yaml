@@ -1,0 +1,9 @@
+google_assistant:
+  project_id: home-assistant-server-10b98
+  service_account: !include google_service_account.json
+  report_state: true
+  expose_by_default: false
+  entity_config:
+    switch.rec_switch:
+      expose: true
+      name: "Rec switch"

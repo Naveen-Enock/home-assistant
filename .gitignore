@@ -18,3 +18,10 @@
 
 /config/packages/*
 !/config/packages/*.yaml
+
+!/config/custom_components/
+/config/custom_components/*
+!/config/custom_components/ankuoo_rec/
+/config/custom_components/ankuoo_rec/*
+!/config/custom_components/ankuoo_rec/*.py
+!/config/custom_components/ankuoo_rec/manifest.json

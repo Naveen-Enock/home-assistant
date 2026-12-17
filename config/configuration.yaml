@@ -9,3 +9,14 @@ frontend:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+# Ankuoo REC outdoor switch, controlled locally (see custom_components/ankuoo_rec).
+# The built-in "recswitch" integration does not work with this model.
+switch:
+  - platform: ankuoo_rec
+    name: "Rec switch"
+    host: 192.168.68.124
+    mac: "F0:FE:6B:A2:9E:A4"
+
+homeassistant:
+  packages: !include_dir_named packages
